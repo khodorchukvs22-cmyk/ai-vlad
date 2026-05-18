@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Digital Agency — AI маркетинг для fashion и малого бизнеса</title>
+<meta name="description" content="AI маркетинг, контент, реклама и аналитика для малого бизнеса и брендов одежды. Рост продаж через AI-систему." />
+
+<style>
+:root{
+--bg:#07080b;
+--card:#0f1117;
+--text:#f4f5f7;
+--muted:#9ca3af;
+--line:rgba(255,255,255,.08);
+--accent:#7c3aed;
+--accent2:#2563eb;
+--success:#22c55e;
+
+--radius:20px;
+--shadow: 0 18px 55px rgba(0,0,0,.65);
+--max:1140px;
+
+--ease:cubic-bezier(.2,.8,.2,1);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+margin:0;
+font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+background:
+radial-gradient(900px 520px at 12% 0%, rgba(124,58,237,.22), transparent 65%),
+radial-gradient(900px 520px at 88% 10%, rgba(37,99,235,.18), transparent 60%),
+radial-gradient(700px 500px at 50% 100%, rgba(34,197,94,.08), transparent 65%),
+var(--bg);
+color:var(--text);
+line-height:1.55;
+overflow-x:hidden;
+}
+
+a{color:inherit; text-decoration:none;}
+.container{max-width:var(--max); margin:0 auto; padding:0 22px;}
+section{padding:84px 0;}
+.muted{color:var(--muted);}
+
+/* HEADER */
+header{
+position:sticky;
+top:0;
+z-index:50;
+background: rgba(7,8,11,.70);
+backdrop-filter: blur(18px);
+border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.nav{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+padding:16px 0;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:900;
+letter-spacing:.2px;
+user-select:none;
+}
+
+.logo-badge{
+width:38px;height:38px;
+border-radius:14px;
+display:flex;
+align-items:center;
+justify-content:center;
+background: linear-gradient(135deg, var(--accent), var(--accent2));
+box-shadow: 0 12px 32px rgba(124,58,237,.35);
+font-weight:900;
+font-size:14px;
+}
+
+nav{
+display:flex;
+gap:18px;
+font-size:14px;
+color:var(--muted);
+}
+nav a{
+padding:8px 12px;
+border-radius:12px;
+cursor:pointer;
+transition:.2s var(--ease);
+}
+nav a:hover{
+color:var(--text);
+background: rgba(255,255,255,.03);
+}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+padding:12px 16px;
+border-radius:16px;
+border:1px solid rgba(255,255,255,.10);
+background: rgba(255,255,255,.02);
+color: var(--text);
+font-weight:800;
+font-size:14px;
+cursor:pointer;
+transition:.25s var(--ease);
+user-select:none;
+position:relative;
+overflow:hidden;
+}
+
+.btn:hover{
+transform: translateY(-2px);
+border-color: rgba(255,255,255,.18);
+}
+
+.btn-primary{
+background: linear-gradient(135deg, var(--accent), var(--accent2));
+border:none;
+box-shadow: 0 16px 44px rgba(124,58,237,.30);
+}
+
+.btn-primary:hover{
+box-shadow: 0 18px 60px rgba(124,58,237,.38);
+}
+
+.btn-ghost{
+background: transparent;
+}
+
+/* ripple hover shine */
+.btn:before{
+content:"";
+position:absolute;
+top:-60%;
+left:-40%;
+width:60%;
+height:220%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+transform: rotate(18deg);
+transition:.5s var(--ease);
+opacity:0;
+}
+.btn:hover:before{
+left:120%;
+opacity:1;
+}
+
+/* HERO */
+.hero{
+padding:92px 0 62px;
+}
+
+.grid-2{
+display:grid;
+grid-template-columns: 1.2fr .8fr;
+gap:46px;
+align-items:center;
+}
+
+h1{
+font-size:58px;
+line-height:1.02;
+margin:0 0 18px;
+letter-spacing:-1.6px;
+}
+
+.lead{
+font-size:18px;
+color:var(--muted);
+margin:0 0 24px;
+max-width:560px;
+}
+
+.benefits{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:26px;
+}
+
+.pill{
+padding:10px 14px;
+border-radius:999px;
+border:1px solid rgba(255,255,255,.10);
+background: rgba(255,255,255,.02);
+font-size:13px;
+color:rgba(255,255,255,.85);
+transition:.25s var(--ease);
+}
+.pill:hover{
+transform: translateY(-2px);
+border-color: rgba(124,58,237,.35);
+background: rgba(124,58,237,.08);
+}
+
+.cta-row{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin-bottom:12px;
+}
+
+.micro{
+font-size:13px;
+color:var(--muted);
+}
+
+.hero-card{
+background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+border:1px solid rgba(255,255,255,.10);
+border-radius: var(--radius);
+padding:24px;
+box-shadow: var(--shadow);
+position:relative;
+overflow:hidden;
+transform-style:preserve-3d;
+}
+
+.hero-card:before{
+content:"";
+position:absolute;
+width:280px;height:280px;
+right:-160px;
+top:-160px;
+background: radial-gradient(circle, rgba(124,58,237,.25), transparent 70%);
+filter: blur(2px);
+}
+
+.hero-card:after{
+content:"";
+position:absolute;
+width:320px;height:320px;
+left:-180px;
+bottom:-180px;
+background: radial-gradient(circle, rgba(37,99,235,.20), transparent 70%);
+filter: blur(2px);
+}
+
+.hero-card h3{
+margin:0 0 10px;
+font-size:12px;
+color:var(--muted);
+text-transform:uppercase;
+letter-spacing:.18em;
+position:relative;
+z-index:2;
+}
+
+.utp{
+margin:0 0 18px;
+font-size:15px;
+color:var(--text);
+font-weight:800;
+position:relative;
+z-index:2;
+}
+
+.stats{
+display:grid;
+grid-template-columns: repeat(2, 1fr);
+gap:12px;
+position:relative;
+z-index:2;
+}
+
+.stat{
+padding:14px;
+border-radius:16px;
+background: rgba(255,255,255,.02);
+border:1px solid rgba(255,255,255,.08);
+transition:.25s var(--ease);
+}
+
+.stat:hover{
+transform: translateY(-2px);
+border-color: rgba(255,255,255,.16);
+}
+
+.stat strong{
+display:block;
+font-size:18px;
+letter-spacing:-.2px;
+}
+
+.stat span{
+display:block;
+margin-top:3px;
+font-size:12px;
+color:var(--muted);
+}
+
+/* TRUST BAR */
+.trust{
+padding:18px 0;
+border-top:1px solid rgba(255,255,255,.06);
+border-bottom:1px solid rgba(255,255,255,.06);
+background: rgba(255,255,255,.015);
+color:var(--muted);
+font-size:14px;
+text-align:center;
+}
+
+/* SECTION TITLES */
+.title-row{
+display:flex;
+justify-content:space-between;
+align-items:flex-end;
+gap:18px;
+margin-bottom:24px;
+}
+
+h2{
+margin:0;
+font-size:32px;
+letter-spacing:-.8px;
+}
+
+.subtitle{
+margin:0;
+color:var(--muted);
+font-size:14px;
+max-width:540px;
+}
+
+/* CARDS */
+.cards{
+display:grid;
+grid-template-columns: repeat(3, 1fr);
+gap:14px;
+}
+
+.card{
+padding:20px;
+border-radius: var(--radius);
+background: rgba(255,255,255,.02);
+border:1px solid rgba(255,255,255,.10);
+transition:.25s var(--ease);
+position:relative;
+overflow:hidden;
+}
+
+.card:before{
+content:"";
+position:absolute;
+inset:0;
+background: radial-gradient(circle at 20% 0%, rgba(124,58,237,.18), transparent 55%);
+opacity:0;
+transition:.3s var(--ease);
+}
+
+.card:hover{
+transform: translateY(-4px);
+border-color: rgba(255,255,255,.16);
+}
+
+.card:hover:before{
+opacity:1;
+}
+
+.card h3{
+margin:0 0 8px;
+font-size:16px;
+letter-spacing:-.2px;
+position:relative;
+z-index:2;
+}
+
+.card p{
+margin:0;
+font-size:13px;
+color:var(--muted);
+position:relative;
+z-index:2;
+}
+
+/* PROBLEM */
+.problem{
+display:grid;
+grid-template-columns: 1fr 1fr;
+gap:14px;
+}
+
+.panel{
+padding:24px;
+border-radius: var(--radius);
+background: rgba(255,255,255,.02);
+border:1px solid rgba(255,255,255,.10);
+transition:.25s var(--ease);
+}
+
+.panel:hover{
+transform: translateY(-3px);
+border-color: rgba(255,255,255,.16);
+}
+
+.panel strong{
+display:block;
+font-size:15px;
+margin-bottom:8px;
+}
+
+.panel ul{
+margin:12px 0 0;
+padding-left:18px;
+font-size:14px;
+color:var(--muted);
+}
+
+.solution{
+margin-top:14px;
+font-weight:900;
+font-size:14px;
+color:rgba(255,255,255,.92);
+}
+
+/* SERVICES */
+.services{
+display:grid;
+grid-template-columns: repeat(2, 1fr);
+gap:12px;
+}
+
+.service{
+padding:16px 18px;
+border-radius:16px;
+border:1px solid rgba(255,255,255,.10);
+background: rgba(255,255,255,.015);
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+transition:.25s var(--ease);
+}
+
+.service:hover{
+transform: translateY(-3px);
+border-color: rgba(124,58,237,.35);
+background: rgba(124,58,237,.05);
+}
+
+.service strong{font-size:14px;}
+.service span{font-size:13px; color:var(--muted);}
+
+/* STEPS */
+.steps{
+display:grid;
+grid-template-columns: repeat(4, 1fr);
+gap:12px;
+}
+
+.step{
+padding:18px;
+border-radius:16px;
+border:1px solid rgba(255,255,255,.10);
+background: rgba(255,255,255,.015);
+transition:.25s var(--ease);
+}
+
+.step:hover{
+transform: translateY(-3px);
+border-color: rgba(255,255,255,.16);
+}
+
+.num{
+width:34px;height:34px;
+border-radius:12px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:900;
+background: rgba(124,58,237,.16);
+border:1px solid rgba(124,58,237,.30);
+margin-bottom:12px;
+}
+
+.step h3{margin:0 0 6px; font-size:15px;}
+.step p{margin:0; font-size:13px; color:var(--muted);}
+
+/* CASES */
+.cases{
+display:grid;
+grid-template-columns: repeat(3, 1fr);
+gap:14px;
+}
+
+.case{
+padding:20px;
+border-radius: var(--radius);
+border:1px solid rgba(255,255,255,.10);
+background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,.01));
+position:relative;
+overflow:hidden;
+cursor:pointer;
+transition:.25s var(--ease);
+}
+
+.case:hover{
+transform: translateY(-5px);
+border-color: rgba(124,58,237,.35);
+}
+
+.case:before{
+content:"";
+position:absolute;
+width:240px;height:240px;
+right:-160px;
+bottom:-160px;
+background: radial-gradient(circle, rgba(37,99,235,.18), transparent 70%);
+}
+
+.case span{
+font-size:13px;
+color:var(--muted);
+position:relative;
+z-index:2;
+}
+
+.case strong{
+display:block;
+margin-top:10px;
+font-size:18px;
+letter-spacing:-.2px;
+position:relative;
+z-index:2;
+}
+
+/* WHY */
+.why{
+display:grid;
+grid-template-columns: repeat(4, 1fr);
+gap:12px;
+}
+
+/* PRICING */
+.pricing{
+display:grid;
+grid-template-columns: repeat(3, 1fr);
+gap:14px;
+}
+
+.price{
+padding:22px;
+border-radius: var(--radius);
+border:1px solid rgba(255,255,255,.10);
+background: rgba(255,255,255,.02);
+position:relative;
+overflow:hidden;
+transition:.25s var(--ease);
+}
+
+.price:hover{
+transform: translateY(-4px);
+border-color: rgba(255,255,255,.16);
+}
+
+.badge{
+position:absolute;
+top:14px;
+right:14px;
+font-size:12px;
+padding:6px 10px;
+border-radius:999px;
+background: rgba(34,197,94,.16);
+border:1px solid rgba(34,197,94,.30);
+color: #d1fae5;
+font-weight:800;
+}
+
+.price h3{margin:0 0 8px; font-size:18px;}
+.price p{margin:0 0 14px; font-size:13px; color:var(--muted);}
+.price ul{
+margin:0 0 18px;
+padding-left:18px;
+font-size:13px;
+color:var(--muted);
+}
+
+/* FAQ */
+.faq{
+display:grid;
+gap:10px;
+}
+
+details{
+border:1px solid rgba(255,255,255,.10);
+background: rgba(255,255,255,.015);
+border-radius:16px;
+padding:14px 16px;
+transition:.25s var(--ease);
+}
+
+details:hover{
+border-color: rgba(255,255,255,.16);
+}
+
+summary{
+cursor:pointer;
+font-weight:800;
+font-size:14px;
+list-style:none;
+}
+
+summary::-webkit-details-marker{display:none;}
+
+details p{
+margin:10px 0 0;
+color:var(--muted);
+font-size:13px;
+}
+
+/* FINAL CTA */
+.cta-panel{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:18px;
+padding:26px;
+border-radius: var(--radius);
+border:1px solid rgba(255,255,255,.10);
+background: linear-gradient(135deg, rgba(124,58,237,.16), rgba(37,99,235,.10));
+box-shadow: 0 18px 55px rgba(0,0,0,.45);
+}
+
+/* FOOTER */
+footer{
+padding:44px 0;
+border-top:1px solid rgba(255,255,255,.06);
+color:var(--muted);
+font-size:13px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns: 1fr 1fr;
+gap:20px;
+align-items:flex-start;
+}
+
+.contacts a{
+display:block;
+margin-top:6px;
+color:var(--text);
+opacity:.86;
+cursor:pointer;
+transition:.2s var(--ease);
+}
+.contacts a:hover{opacity:1; transform: translateX(3px);}
+
+/* REVEAL ANIMATION */
+.reveal{
+opacity:0;
+transform: translateY(22px) scale(.98);
+transition: .8s var(--ease);
+filter: blur(6px);
+}
+
+.reveal.visible{
+opacity:1;
+transform: translateY(0) scale(1);
+filter: blur(0);
+}
+
+/* RESPONSIVE */
+@media(max-width: 980px){
+nav{display:none;}
+.grid-2{grid-template-columns:1fr;}
+h1{font-size:44px;}
+.cards{grid-template-columns:1fr;}
+.problem{grid-template-columns:1fr;}
+.services{grid-template-columns:1fr;}
+.steps{grid-template-columns:1fr 1fr;}
+.cases{grid-template-columns:1fr;}
+.why{grid-template-columns:1fr 1fr;}
+.pricing{grid-template-columns:1fr;}
+.footer-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<div class="nav reveal">
+<div class="logo">
+<div class="logo-badge">AI</div>
+<div>AI Digital Agency</div>
+</div>
+
+<nav>
+<a onclick="scrollToSection('services')">Услуги</a>
+<a onclick="scrollToSection('cases')">Кейсы</a>
+<a onclick="scrollToSection('pricing')">Тарифы</a>
+<a onclick="scrollToSection('faq')">FAQ</a>
+<a onclick="scrollToSection('contacts')">Контакты</a>
+</nav>
+
+<button class="btn btn-primary" onclick="openTelegram()">Получить аудит</button>
+</div>
+</div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+<div class="container">
+<div class="grid-2">
+<div class="reveal">
+<h1>AI-маркетинг для малого бизнеса и брендов одежды</h1>
+<p class="lead">
+Запускаем рекламу, контент и аналитику так, чтобы бизнес рос быстрее и дешевле.
+</p>
+
+<div class="benefits">
+<div class="pill">Больше продаж и заявок</div>
+<div class="pill">Меньше затрат на маркетинг</div>
+<div class="pill">Контент + реклама под ключ</div>
+</div>
+
+<div class="cta-row">
+<button class="btn btn-primary" onclick="openTelegram()">Получить бесплатный аудит</button>
+<button class="btn btn-ghost" onclick="openTelegram()">Смотреть кейсы</button>
+</div>
+
+<div class="micro">Ответ в течение 24 часов. Без спама и лишних звонков.</div>
+</div>
+
+<div class="hero-card reveal" id="tiltCard">
+<h3>УТП</h3>
+<p class="utp">
+Мы превращаем бренд одежды в цифровую систему продаж:
+сайт, автоматизация, AI-маркетинг и рост заказов.
+</p>
+
+<div class="stats">
+<div class="stat">
+<strong>50+</strong>
+<span>проектов</span>
+</div>
+<div class="stat">
+<strong>2–4 недели</strong>
+<span>до первых результатов</span>
+</div>
+<div class="stat">
+<strong>Meta / TikTok</strong>
+<span>performance трафик</span>
+</div>
+<div class="stat">
+<strong>AI-автоматизация</strong>
+<span>контент и процессы</span>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- TRUST -->
+<div class="trust reveal">
+<div class="container">
+50+ проектов · Meta / TikTok / Google · первые результаты за 2–4 недели
+</div>
+</div>
+
+<!-- FOR WHO -->
+<section>
+<div class="container">
+<div class="title-row reveal">
+<h2>Кому мы подходим</h2>
+<p class="subtitle">Если нужен рост, стабильность и цифры — мы подходим.</p>
+</div>
+
+<div class="cards">
+<div class="card reveal">
+<h3>Малый бизнес</h3>
+<p>Нужны заявки, клиенты и понятный маркетинг.</p>
+</div>
+
+<div class="card reveal">
+<h3>Fashion-бренды</h3>
+<p>Нужно больше продаж, узнаваемости и повторных заказов.</p>
+</div>
+
+<div class="card reveal">
+<h3>Если реклама не работает</h3>
+<p>Исправим, усилим и выстроим систему.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROBLEM -->
+<section>
+<div class="container">
+<div class="title-row reveal">
+<h2>Маркетинг не дает роста?</h2>
+<p class="subtitle">Мы убираем хаос и превращаем маркетинг в систему.</p>
+</div>
+
+<div class="problem">
+<div class="panel reveal">
+<strong>Типичные ошибки</strong>
+<ul>
+<li>реклама “сливает” бюджет</li>
+<li>нет стратегии и оффера</li>
+<li>контент есть — продаж нет</li>
+</ul>
+</div>
+
+<div class="panel reveal">
+<strong>Наш подход</strong>
+<div class="solution">
+AI-система продаж: стратегия → контент → реклама → рост.
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<div class="container">
+<div class="title-row reveal">
+<h2>Наши услуги</h2>
+<p class="subtitle">Полный цикл: от сайта до роста заказов.</p>
+</div>
+
+<div class="services">
+<div class="service reveal"><strong>AI-реклама</strong><span>Meta / TikTok / Google</span></div>
+<div class="service reveal"><strong>Контент для соцсетей</strong><span>Reels / Stories / креативы</span></div>
+<div class="service reveal"><strong>Воронки + лендинги</strong><span>структура + UX</span></div>
+<div class="service reveal"><strong>Чат-боты и автоматизация</strong><span>CRM / заявки / поддержка</span></div>
+<div class="service reveal"><strong>Аналитика и отчеты</strong><span>дашборды + метрики</span></div>
+<div class="service reveal"><strong>Сайты для fashion</strong><span>e-commerce / бренд</span></div>
+</div>
+</div>
+</section>
+
+<!-- STEPS -->
+<section>
+<div class="container">
+<div class="title-row reveal">
+<h2>Как проходит работа</h2>
+<p class="subtitle">Прозрачный процесс без хаоса и “догадок”.</p>
+</div>
+
+<div class="steps">
+<div class="step reveal">
+<div class="num">1</div>
+<h3>Аудит и разбор</h3>
+<p>Понимаем, что мешает росту.</p>
+</div>
+
+<div class="step reveal">
+<div class="num">2</div>
+<h3>Стратегия и оффер</h3>
+<p>Формируем позиционирование и воронку.</p>
+</div>
+
+<div class="step reveal">
+<div class="num">3</div>
+<h3>Запуск</h3>
+<p>Контент + реклама + аналитика.</p>
+</div>
+
+<div class="step reveal">
+<div class="num">4</div>
+<h3>Оптимизация</h3>
+<p>Тестируем и масштабируем результат.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CASES -->
+<section id="cases">
+<div class="container">
+<div class="title-row reveal">
+<h2>Результаты клиентов</h2>
+<p class="subtitle">Коротко. По цифрам.</p>
+</div>
+
+<div class="cases">
+<div class="case reveal" onclick="openTelegram()">
+<span>Fashion бренд</span>
+<strong>+52% продаж за 6 недель</strong>
+</div>
+
+<div class="case reveal" onclick="openTelegram()">
+<span>Малый бизнес</span>
+<strong>-37% стоимость заявки</strong>
+</div>
+
+<div class="case reveal" onclick="openTelegram()">
+<span>Бренд одежды</span>
+<strong>ROAS вырос до 4.2</strong>
+</div>
+</div>
+
+<div style="margin-top:18px;" class="reveal">
+<button class="btn btn-primary" onclick="openTelegram()">Посмотреть кейсы</button>
+</div>
+</div>
+</section>
+
+<!-- WHY AI -->
+<section>
+<div class="container">
+<div class="title-row reveal">
+<h2>Почему AI дает преимущество</h2>
+<p class="subtitle">Скорость + точность = рост.</p>
+</div>
+
+<div class="why">
+<div class="card reveal">
+<h3>Быстрее запуск</h3>
+<p>Быстро создаем гипотезы и креативы.</p>
+</div>
+
+<div class="card reveal">
+<h3>Больше тестов</h3>
+<p>Проверяем больше вариантов за меньшее время.</p>
+</div>
+
+<div class="card reveal">
+<h3>Меньше ошибок</h3>
+<p>Решения на данных, а не “ощущениях”.</p>
+</div>
+
+<div class="card reveal">
+<h3>Результат в цифрах</h3>
+<p>Отчеты, метрики, понятный контроль.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+<div class="container">
+<div class="title-row reveal">
+<h2>Форматы работы</h2>
+<p class="subtitle">Подбираем формат под задачу и стадию бренда.</p>
+</div>
+
+<div class="pricing">
+<div class="price reveal">
+<h3>Start</h3>
+<p>Запуск рекламы + контент</p>
+<ul>
+<li>аудит</li>
+<li>запуск кампаний</li>
+<li>первые креативы</li>
+</ul>
+<button class="btn btn-ghost" onclick="openTelegram()">Получить предложение</button>
+</div>
+
+<div class="price reveal">
+<div class="badge">Лучший выбор</div>
+<h3>Growth</h3>
+<p>Стратегия + реклама + контент</p>
+<ul>
+<li>оффер и воронка</li>
+<li>контент под продажи</li>
+<li>оптимизация каждую неделю</li>
+</ul>
+<button class="btn btn-primary" onclick="openTelegram()">Получить предложение</button>
+</div>
+
+<div class="price reveal">
+<h3>Scale</h3>
+<p>Масштабирование для брендов</p>
+<ul>
+<li>мультиканальный трафик</li>
+<li>AI-автоматизация</li>
+<li>рост заказов и повторных продаж</li>
+</ul>
+<button class="btn btn-ghost" onclick="openTelegram()">Получить предложение</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+<div class="container">
+<div class="title-row reveal">
+<h2>FAQ</h2>
+<p class="subtitle">Короткие ответы на главные вопросы.</p>
+</div>
+
+<div class="faq">
+<details class="reveal">
+<summary>Когда будет результат?</summary>
+<p>Обычно первые изменения видны через 2–4 недели после запуска.</p>
+</details>
+
+<details class="reveal">
+<summary>С какими бюджетами вы работаете?</summary>
+<p>Подберем оптимальный бюджет под вашу цель после аудита.</p>
+</details>
+
+<details class="reveal">
+<summary>Вы делаете контент?</summary>
+<p>Да. Под ключ: идеи, сценарии, тексты, креативы.</p>
+</details>
+
+<details class="reveal">
+<summary>Работаете с брендами одежды?</summary>
+<p>Да. Fashion — ключевое направление агентства.</p>
+</details>
+</div>
+</div>
+</section>
+
+<!-- FINAL CTA -->
+<section>
+<div class="container">
+<div class="cta-panel reveal">
+<div>
+<h2 style="margin:0 0 6px;">Хотите рост продаж через AI-маркетинг?</h2>
+<p class="subtitle" style="margin:0;">Напишите нам — и мы предложим план действий.</p>
+</div>
+<button class="btn btn-primary" onclick="openTelegram()">Записаться на консультацию</button>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer id="contacts">
+<div class="container">
+<div class="footer-grid reveal">
+<div>
+<div class="logo" style="margin-bottom:10px;">
+<div class="logo-badge">AI</div>
+<div>AI Digital Agency</div>
+</div>
+<div>© 2026. AI Marketing & Web Solutions</div>
+</div>
+
+<div class="contacts">
+<div style="font-weight:900; color:var(--text); margin-bottom:6px;">Контакты</div>
+<a onclick="openTelegram()">Telegram: @khodorv</a>
+</div>
+</div>
+</div>
+</footer>
+
+<script>
+const TELEGRAM_LINK = "https://t.me/khodorv";
+
+function openTelegram(){
+window.open(TELEGRAM_LINK, "_blank");
+}
+
+function scrollToSection(id){
+const el = document.getElementById(id);
+if(el){
+el.scrollIntoView({behavior:"smooth"});
+}
+}
+
+// Reveal on scroll animation
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+}
+});
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+// Tilt animation on hero card
+const card = document.getElementById("tiltCard");
+if(card){
+card.addEventListener("mousemove", (e) => {
+const rect = card.getBoundingClientRect();
+const x = e.clientX - rect.left;
+const y = e.clientY - rect.top;
+
+const centerX = rect.width / 2;
+const centerY = rect.height / 2;
+
+const rotateX = ((y - centerY) / centerY) * 6;
+const rotateY = ((x - centerX) / centerX) * 6;
+
+card.style.transform = `rotateX(${ -rotateX }deg) rotateY(${ rotateY }deg) translateY(-2px)`;
+});
+
+card.addEventListener("mouseleave", () => {
+card.style.transform = "rotateX(0deg) rotateY(0deg)";
+});
+}
+</script>
+
+</body>
+</html>
